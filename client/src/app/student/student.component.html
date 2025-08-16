@@ -1,0 +1,15 @@
+<!-- students.component.html -->
+<h2>Students</h2>
+
+<div *ngIf="loading" class="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<ag-grid-angular
+  style="width: 100%; height: 500px;"
+  class="ag-theme-alpine"
+  [rowData]="students"
+  [columnDefs]="columnDefs"
+  [pagination]="true"
+  [paginationPageSize]="5">
+</ag-grid-angular>
+<div *ngIf="!loading && students.length === 0">No students found.</div>
